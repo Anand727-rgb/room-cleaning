@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: hostel-room-cleaning
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn "app.main:create_app()" --bind 0.0.0.0:$PORT --workers 1 --threads 8
+    envVars:
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: SMS_PROVIDER
+        value: demo
+      - key: SECRET_KEY
+        generateValue: true
